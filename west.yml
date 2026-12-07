@@ -1,0 +1,22 @@
+manifest:
+  remotes:
+    - name: zephyrproject-rtos
+      url-base: https://github.com/zephyrproject-rtos
+    - name: rednblkx
+      url-base: https://github.com/rednblkx
+
+  projects:
+    - name: pn532_cxx
+      remote: rednblkx
+      path: modules/pn532_cxx
+      revision: e29f15305ea21d74e5592a1882ba9a81ab00a993
+    - name: zephyr
+      remote: zephyrproject-rtos
+      revision: main
+      import:
+        name-allowlist:
+          - cmsis_6
+          - hal_nordic
+          - hal_rpi_pico
+          - hal_espressif
+          - segger

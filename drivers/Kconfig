@@ -1,0 +1,10 @@
+config PN532_SPI_TRANSPORT
+	bool "PN532 SPI transport"
+	depends on SPI
+	default y
+
+if PN532_SPI_TRANSPORT
+module = PN532_SPI_TRANSPORT
+module-str = PN532 SPI transport
+source "subsys/logging/Kconfig.template.log_config"
+endif

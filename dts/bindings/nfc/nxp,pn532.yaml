@@ -1,0 +1,5 @@
+description: NXP PN532 NFC controller connected over SPI
+
+compatible: "nxp,pn532"
+
+include: spi-device.yaml

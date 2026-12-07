@@ -1,0 +1,2 @@
+zephyr_library()
+zephyr_library_sources_ifdef(CONFIG_PN532_SPI_TRANSPORT spi_transport.cpp)

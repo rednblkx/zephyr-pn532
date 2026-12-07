@@ -1,0 +1,28 @@
+#include <zephyr/dt-bindings/pinctrl/rpi-pico-rp2350a-pinctrl.h>
+
+&pinctrl {
+	pn532_spi0_default: pn532_spi0_default {
+		group1 {
+			pinmux = <SPI0_SCK_P18>, <SPI0_TX_P19>;
+		};
+
+		group2 {
+			pinmux = <SPI0_RX_P20>;
+			input-enable;
+		};
+	};
+};
+
+&spi0 {
+	status = "okay";
+	cs-gpios = <&gpio0 21 GPIO_ACTIVE_LOW>;
+	pinctrl-0 = <&pn532_spi0_default>;
+	pinctrl-names = "default";
+
+	pn532: pn532@0 {
+		compatible = "nxp,pn532";
+		reg = <0>;
+		spi-max-frequency = <1000000>;
+		status = "okay";
+	};
+};
